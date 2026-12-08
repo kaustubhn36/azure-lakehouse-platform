@@ -39,8 +39,8 @@ You are the data engineer hired to build one platform on Azure that lands all of
 | # | Level | Module | Status |
 |---|---|---|---|
 | 1 | Foundations | [Azure foundations by hand: subscription, cost guardrails, resource organisation, access and policy](docs/01-azure-foundations.md) · [Lab](docs/01-lab-azure-foundations.md) | ✅ Available |
-| 2 | Foundations | Identity and secrets: Entra ID, managed identities, Key Vault | ⬜ Next |
-| 3 | Foundations | Storage for analytics: ADLS Gen2, containers, hierarchical namespace, ACLs, lifecycle | ⬜ |
+| 2 | Foundations | [Identity and secrets: Entra ID, groups, managed identities, Key Vault](docs/02-identity-and-secrets.md) · [Lab](docs/02-lab-identity-and-secrets.md) | ✅ Available |
+| 3 | Foundations | Storage for analytics: ADLS Gen2, containers, hierarchical namespace, ACLs, lifecycle | ⬜ Next |
 | 4 | Foundations | File formats and data layout: CSV, JSON, Parquet, Delta, partitioning | ⬜ |
 | 5 | Foundations | SQL for data engineers: joins, window functions, CTEs, set logic, query plans | ⬜ |
 | 6 | Foundations | Source systems: Azure SQL Database and an on-premises PostgreSQL | ⬜ |
@@ -91,9 +91,12 @@ azure-lakehouse-platform/
 ├── docs/
 │   ├── 01-azure-foundations.md        Module 1 theory
 │   ├── 01-lab-azure-foundations.md    Module 1 lab (manual, with pictures)
+│   ├── 02-identity-and-secrets.md     Module 2 theory
+│   ├── 02-lab-identity-and-secrets.md Module 2 lab
 │   └── images/                        Lab pictures, one folder per module
 ├── breakfix/
-│   └── module-01/                     Broken Resource Graph queries to debug
+│   ├── module-01/                     Broken Resource Graph queries to debug
+│   └── module-02/                     Broken Python program that reads a Key Vault secret
 ├── tools/
 │   └── lab-pictures/                  Source of the lab pictures (rendered by CI)
 └── .github/workflows/
