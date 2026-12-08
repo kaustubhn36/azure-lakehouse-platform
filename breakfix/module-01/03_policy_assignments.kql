@@ -1,0 +1,11 @@
+// Module 1 break-fix 3 of 3
+// Goal: list the policy assignments on the project resource group,
+//       with their display name and enforcement mode.
+// Run it in: Azure portal > Resource Graph Explorer
+// Symptom: the query doesn't run. Read the error, find the cause, fix it.
+
+policyresources
+| where type == "microsoft.authorization/policyassignments"
+| project name, displayName = tostring(properties.displayName)
+| where tostring(properties.scope) contains "rg-lakehouse-dev-cin"
+| extend enforcement = tostring(properties.enforcementMode)

@@ -1,0 +1,10 @@
+// Module 1 break-fix 1 of 3
+// Goal: list every resource in the project resource group that has NO "env" tag,
+//       so you can fix it before the "Require a tag" policy blocks the next change.
+// Run it in: Azure portal > Resource Graph Explorer
+// Symptom: the query doesn't run. Read the error, find the cause, fix it.
+
+resources
+| where resourceGroup = "rg-lakehouse-dev-cin"
+| where isempty(tostring(tags.env))
+| project name, type, location

@@ -1,0 +1,10 @@
+// Module 1 break-fix 2 of 3
+// Goal: count the dev environment's resources by type, using the "env" tag.
+// Run it in: Azure portal > Resource Graph Explorer
+// Symptom: the query runs without an error but returns NO rows,
+//          even though resources tagged env=dev exist. Why?
+
+resources
+| where tostring(tags.env) == "Dev"
+| summarize resources = count() by type
+| order by resources desc
